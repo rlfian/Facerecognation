@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Detail - Sistem Absensi</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="dashboard-page">
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Admin Panel</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="/admin_dashboard" class="nav-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    Dashboard
+                </a>
+                <a href="/logout_admin" class="nav-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    Logout
+                </a>
+            </nav>
+        </aside>
+
+        <main class="dashboard-main">
+            <header class="dashboard-header">
+                <h1>User Detail</h1>
+                <a href="/admin_dashboard#users" class="btn btn-secondary">← Kembali</a>
+            </header>
+
+            {% if user %}
+            <div class="user-detail-card">
+                <div class="user-info-section">
+                    <h2>Informasi User</h2>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="label">NIM:</span>
+                            <span class="value">{{ user[1] }}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Nama Lengkap:</span>
+                            <span class="value">{{ user[2] }}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Tanggal Registrasi:</span>
+                            <span class="value">{{ register_date }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="attendance-history">
+                    <h2>Riwayat Absensi (50 Terakhir)</h2>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Waktu</th>
+                                <th>Confidence</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for att in attendance %}
+                            <tr>
+                                <td>{{ att[3] }}</td>
+                                <td>{{ "%.2f"|format(att[4] * 100) }}%</td>
+                                <td><span class="badge badge-success">Hadir</span></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <p>User tidak ditemukan</p>
+            </div>
+            {% endif %}
+        </main>
+    </div>
+</body>
+</html>

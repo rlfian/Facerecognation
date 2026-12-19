@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Absensi Wajah - MediaPipe</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Sistem Absensi Berbasis Wajah</h1>
+            <p>Menggunakan MediaPipe dan Landmark Wajah</p>
+        </header>
+
+        <div class="mode-selector">
+            <button class="mode-btn active" id="attendanceBtn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                Absensi
+            </button>
+            <button class="mode-btn" id="registerBtn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="8.5" cy="7" r="4"></circle>
+                    <line x1="20" y1="8" x2="20" y2="14"></line>
+                    <line x1="23" y1="11" x2="17" y2="11"></line>
+                </svg>
+                Registrasi
+            </button>
+            <button class="mode-btn" id="uploadPhotoBtn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3l1.5-2h8L17 6h3a2 2 0 0 1 2 2z"></path>
+                    <circle cx="12" cy="13" r="3"></circle>
+                </svg>
+                Absensi via Foto
+            </button>
+
+            <!-- Input file disembunyikan -->
+            <input type="file" id="uploadPhotoInput" accept="image/*" style="display:none;">
+        </div>
+
+
+        <div id="attendanceMode" class="mode-content active">
+            <div class="card camera-card">
+                <div class="video-container">
+                    <video id="video" autoplay playsinline></video>
+                    <canvas id="canvas" style="display: none;"></canvas>
+                    <div class="overlay">
+                        <div class="face-frame"></div>
+                        <div class="status-indicator" id="statusIndicator"></div>
+                    </div>
+                    <div class="loading-spinner" id="loadingSpinner" style="display: none;">
+                        <div class="spinner"></div>
+                    </div>
+                </div>
+                <div class="camera-controls">
+                    <button id="startCameraBtn" class="btn btn-primary">Nyalakan Kamera</button>
+                    <button id="stopCameraBtn" class="btn btn-danger" disabled>Matikan Kamera</button>
+                </div>
+
+                <div class="camera-info">
+                    <div class="info-item">
+                        <span class="label">Status:</span>
+                        <span class="value" id="cameraStatus">Memuat kamera...</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Deteksi Wajah:</span>
+                        <span class="value" id="faceDetected">Tidak</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Pencahayaan:</span>
+                        <span class="value" id="lightingStatus">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card result-card" id="resultCard" style="display: none;">
+                <div class="result-content">
+                    <div class="result-icon" id="resultIcon"></div>
+                    <h2 id="resultTitle"></h2>
+                    <p id="resultMessage"></p>
+                    <div class="result-details" id="resultDetails"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="registerMode" class="mode-content">
+            <div class="card registration-card">
+                <h2>Registrasi User Baru</h2>
+                <form id="registrationForm">
+                    <div class="form-group">
+                        <label for="nim">NIM:</label>
+                        <input type="text" id="nim" required placeholder="Masukkan NIM">
+                    </div>
+                    <div class="form-group">
+                        <label for="fullname">Nama Lengkap:</label>
+                        <input type="text" id="fullname" required placeholder="Masukkan nama lengkap">
+                    </div>
+                    <div class="capture-container">
+                        <p class="capture-instruction">Sistem akan mengambil 5 foto wajah Anda secara otomatis</p>
+                        <div class="capture-preview" id="capturePreview"></div>
+                        <div class="capture-progress">
+                            <span id="captureCount">0/5</span> foto diambil
+                        </div>
+                        <button type="button" class="btn btn-secondary" id="startCaptureBtn">Mulai Capture</button>
+                        <button type="submit" class="btn btn-primary" id="submitRegBtn" disabled>Kirim Pendaftaran</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>Implementasi MediaPipe pada Sistem Absensi Adaptif Berbasis Web</p>
+            <a href="/login_admin" class="admin-link">Admin Login</a>
+        </footer>
+    </div>
+
+    <div class="notification" id="notification"></div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
